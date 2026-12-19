@@ -1,5 +1,5 @@
-const version = "9e405412c3b7252f";
-const assets = ["/app.04191840.wasm", "/brewing.d7804b91.js", "/feature-loader.b535346f.js", "/icon-180.png", "/icon-256.png", "/icon-512.png", "/icon-adapter.a29caeca.js", "/image-pipeline.5feb1a0a.js", "/index.ff15e09d.js", "/", "/manifest.webmanifest", "/render-worker.3f0854a0.js", "/runtime-deferred.46382ab8.js", "/runtime-shared.521a86c0.js", "/styles.154bf976.css"];
+const version = "07806c478785e6ec";
+const assets = ["/app.112b2fdf.wasm", "/app.f503a5a8.css", "/brewing.c379d8dd.js", "/feature-loader.b535346f.js", "/icon-180.png", "/icon-256.png", "/icon-512.png", "/icon-adapter.a811b4fa.js", "/image-pipeline.5feb1a0a.js", "/index.186773cb.js", "/", "/manifest.webmanifest", "/render-worker.3f0854a0.js", "/runtime-deferred.46382ab8.js", "/runtime-shared.521a86c0.js", "/styles.154bf976.css"];
 // The packager prefixes this file with the content version and the list of
 // uncompressed assets. An update activates when the previous app windows close.
 const prefix = "blossom-rain-";

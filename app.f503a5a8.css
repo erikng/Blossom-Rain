@@ -1,0 +1,43 @@
+/* Keep both screens inside the usable display, including standalone iPhones. */
+#embedded-app-root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+}
+
+#embedded-app-root > .frame-box {
+  /* SwiftUIWeb proposes 100dvh to the root view. Subtract the padding above
+     so the page itself cannot scroll the header up behind the status bar. */
+  height: calc(100dvh - var(--safe-top) - var(--safe-bottom)) !important;
+  min-height: 0 !important;
+}
+
+[data-testid="settings-header"] button {
+  min-width: 60px !important;
+  min-height: 44px !important;
+  font-size: 1rem;
+}
+
+[data-testid="default-saved"] {
+  color: light-dark(#13763f, #66df98);
+  opacity: 1;
+  font-weight: 600;
+}
+
+.section-row:has([data-testid="default-saved"]) {
+  background: light-dark(#e4f6eb, #123a29);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-testid="default-saved"] .symbol-icon {
+    animation: confirm-default 320ms ease-out;
+  }
+}
+
+@keyframes confirm-default {
+  from { transform: scale(.7); }
+  55% { transform: scale(1.25); }
+  to { transform: scale(1); }
+}

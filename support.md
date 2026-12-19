@@ -19,15 +19,21 @@ Please include your device, operating system, browser or app version, and what h
 
 ## Save your water setup
 
-Choose a recipe and volume, then set each bottle's dropper tip in **Settings**.
-Choose **Save as default** to load that setup the next time you open the web app.
-Use **Copy setup link** to keep a backup or share a recipe.
+Choose your recipe and unit, then tap **Save as default**. A green checkmark means they match your saved choice. Changing a custom recipe's mineral amounts also updates this indicator.
+
+In **Settings**, choose manual volume input or a slider step and set your dropper tips. Tap **Save** to keep those settings and return to the calculator. **Back** discards the edits.
+
+Batch volume is temporary. Use **Copy setup link** to bookmark a specific volume along with the recipe, unit and settings.
+
+## Update the web app
+
+If you still see the old Settings panel, [open the latest version](/latest.html) while online. Close other Blossom Rain windows and reopen the app. You can keep your saved preferences.
 
 ## Add Blossom Rain to your Home Screen
 
 1. Open the calculator in Safari on iPhone or iPad. Tap **Share**, then **Add to Home Screen** and enable **Open as Web App** if shown. On Android, use Chrome's **Add to Home screen** or **Install app** option.
 2. Launch the new icon while online so the calculator can download for offline use.
-3. Set your default inside the installed app. To bring over a setup from your browser, copy its link and paste it under **Settings → Transfer a setup**. Choose **Load setup**, then **Save as default**.
+3. To transfer a setup from your browser, copy its link and paste it under **Settings → Transfer a setup** in the installed app. Choose **Load setup**, then **Save as default** for the recipe and unit. Open **Settings** and tap **Save** to keep the input and dropper choices.
 
 The web app stores your default and offline files on your device. Your browser and Home Screen app may use separate storage. Clearing site data can remove both the saved setup and offline files.
 
