@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Content-Security-Policy, filled in by Tools/seal-csp.mjs as the last step of the build (the inline scripts below are
+       allowed by hash). The page runs its own files, WebAssembly and nothing else: no inline handlers, no javascript: URLs,
+       no eval, no plugins, no <base> from markup. Styles may be inline (the runtime sets style attributes) and may come from
+       https (web-font stylesheets). Images, media, fonts, requests and frames may go to any origin, because an application
+       talks to its own APIs and embeds what it needs. An application replaces the whole policy by declaring its own
+       <meta http-equiv="Content-Security-Policy"> in Resources/head.html (see Documentation/BROWSER_APP_SHELL.md). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-1XUTCbea0IDF1II0AbSSG8DUB1SWiZ2RfXuBVsvyvDs=' 'sha256-AYzYYnzznd6mi5eY47UBYASbEJhleQ+7aHJGNmkXJs4=' 'sha256-hE2fc18S8kCB7tejc8RuWkROvR9DK8hgTwIbCgfPuvU='; style-src 'self' 'unsafe-inline' https:; img-src * data: blob:; font-src * data:; media-src * data: blob:; connect-src * data: blob:; frame-src * data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    // Establish system appearance before the stylesheet and WASM arrive.
+    document.documentElement.dataset.colorScheme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+    document.documentElement.style.colorScheme=document.documentElement.dataset.colorScheme;
+  </script>
+  <!-- The stylesheet is built from Tools/styles.154bf976.css at build time. SwiftUIWeb
+       emits compact semantic component classes; the browser never loads a
+       UI framework or a runtime CSS generator. -->
+  <link rel="stylesheet" href="./styles.154bf976.css">
+  <!-- app-head -->
+  <title>Blossom Rain</title>
+  <meta name="description" content="Calculate Lotus mineral drops for your coffee water.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151518">
+  <meta name="apple-mobile-web-app-title" content="Blossom Rain">
+  <link rel="icon" href="/icon-180.png">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <noscript><meta http-equiv="refresh" content="0;url=https://blossom-rain.skyedesign.io/support/"></noscript>
+  <script src="/brewing.7dfa26bc.js" defer></script>
+  <!-- /app-head -->
+  <!-- The runtime module compiles app.04191840.wasm as it streams in. Starting both
+       transfers here lets them run while the stylesheet and the classic
+       scripts below are still loading, instead of after the module graph has
+       been evaluated. The wasm is fetched by this script, not announced with
+       `<link rel="preload" as="fetch">`: WebKit did not hand that preload to
+       the runtime's own fetch and downloaded the module twice. The runtime
+       takes this response (`instantiate` in Tools/embedded-runtime.js). -->
+  <link rel="modulepreload" href="./index.ff15e09d.js">
+  <link rel="modulepreload" href="./runtime-shared.521a86c0.js">
+  <link rel="modulepreload" href="./render-worker.3f0854a0.js">
+  <script>
+    globalThis.__appModuleFetch={href:new URL("./app.04191840.wasm",document.baseURI).href,response:fetch("./app.04191840.wasm")};
+  </script>
+</head>
+<body>
+  <!-- Optional route/provider ESM loader. It is intentionally inert during
+       bootstrap; dynamic import and feature CSS happen only on activation. -->
+  <!-- `defer` keeps these off the parser's critical path. Deferred classic scripts and
+       the module below share one queue that runs in document order before
+       DOMContentLoaded, so the globals they define (__loadImagePipeline,
+       __renderMeshGradient, the icon adapter) exist before the module runs. -->
+  <script defer src="./feature-loader.b535346f.js"></script>
+  <script defer src="./icon-adapter.a29caeca.js"></script>
+<script type="module">
+    performance.mark("runtime-bootstrap");
+    const performanceDiagnostics = new URLSearchParams(location.search).get("render-performance") === "1";
+    // Imported inside the try, not with a static import: a static import that fails to download (a dropped
+    // connection, a 404) aborts this whole module before it runs, so the page stayed blank with no message.
+    // Here the failure reaches the alert below.
+    try {
+      // Resolved against the document's base: WebKit resolves a relative `import()` of an inline module against the page's
+      // own address, which at `/en/story` is `/en/index.ff15e09d.js`.
+      const { instantiate: init } = await import(new URL("./index.ff15e09d.js", document.baseURI).href);
+      performance.mark("runtime-wasm-load");
+      await init(undefined, { performanceDiagnostics });
+    }
+    catch(error) {
+      console.error(error);
+      const message=document.createElement("pre"); message.setAttribute("role","alert");
+      message.textContent="SwiftUIWeb failed to start: "+String(error?.message ?? error);
+      document.body.append(message); throw error;
+    }
+    performance.mark("runtime-interactive");
+    performance.measure("runtime-bootstrap-to-interactive", "runtime-bootstrap", "runtime-interactive");
+  </script>
+</body>
+</html>
